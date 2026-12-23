@@ -1,0 +1,14 @@
+name: Release
+on:
+  push:
+    branches:
+      - main
+permissions: {}
+jobs:
+  release:
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "main-triggered release job; OIDC_URL_SET=${ACTIONS_ID_TOKEN_REQUEST_URL:+yes}"
